@@ -1,0 +1,604 @@
+<!DOCTYPE html>
+<html lang="id" class="h-full">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Layanan Ambulans 24 Jam - Respons Cepat</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        body {
+            box-sizing: border-box;
+        }
+
+        .pulse-animation {
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+        }
+
+        .emergency-glow {
+            box-shadow: 0 0 20px rgba(212, 0, 0, 0.324);
+        }
+
+        .slide-in {
+            animation: slideIn 0.6s ease-out;
+        }
+
+        @keyframes slideIn {
+            from { opacity: 0; transform: translateY(30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+    </style>
+</head>
+<body class="h-full bg-gradient-to-br from-blue-50 to-white font-sans">
+    <header class="bg-[#06394E] shadow-lg sticky top-0 z-50">
+        <nav class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center py-4">
+                <div class="flex items-center space-x-3">
+                    <div class="w-12 h-12 flex items-center justify-center">
+                        <img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAJsAAACUCAMAAACz6atrAAABg1BMVEUAM8z////j4+Tr6+zm5ufv7/D5+fn29vYAMcz8/PwAL8z///35wgAAAMb7xQAAK8v/ywAAJ8sAI8v39u9yc89EUMwAG8oANNP/zwAAKdEAEMgAJdT79fTp6vL4yjKBgdgAAIz25eTw0tGxr7IAH9bg4vPM0O7sx8YAAHmKlNksPc30whfltzjCxeny8/qfpN+bmpHQX17qvLzelJO8vLnV2PD3yknlsK+qr+N6f8sAALEAGatWVLTXfXzgoJ/p5d3w4sT64aLPqUq5mmd2Zqh7b5g8Srngs0WxlHNoXqyahIjquyRpb9TOqVm2vOf6021KXNAeJVPT0s5xb3PUcG8vMEpybl4AAFKPlMwAHaGMiodGSVtyaJ+VlLoAIJFFRmf757aAgpwAFWkNGFQAAGcyQML114uId4j+9N7BoF+jjH4sM29WVnFYV18YJXTIMC7OSknEAAAAAEBJREZUWJCDhJBBS6DHGhisqb/HxtAuOKteY5A1PJo4PGcKIYNFSI4AAC33WIXvAAAgAElEQVR4nKVcDXvaRrbWGBD6QMiSQQSBQiAGBzDCGGPjODZ2GjtxTDBxnG7jZNPstjhutmm9u2237fa296ffc2ZGQoBwdp87Tys7FoxenTnfc+YIhMQXoiIRowtxIi9EY0SOwIVEohFCYtGo7N8WCVlYGN+Owu0F+IzY611d7b87uLw8ZePy8t27/f3ekuo6Dnw7uiATcSEaxyngi1E2L14WYIp4FCdfgMllBAC3Y97taFSYxIYPZ3Ms+F+fxEYiCx42t9x7d3m6uVlP8JGEwX+tbwLKd0vEdSg2nJzOu8DmnZhcDmBjT2C3hXg8FovF8Rrnv05d4mG33Ujv6mDTQ7QII5mss5Hg/2Q3Nw/2l+Ju2BTx8Evg2cKCjzTCX4S+J39Z70XoZYG+DdwBep1uMlS3bi3WH3729P3ho+MHbBw/evP+6WcPT/AWRbh5eqB6pIIpRE6q8eRRn1T09gJfRSJEfRaLRTkDqPx+NK6SaHSSxaIR8ergNsNVX3325PDIXF7OZbOGjkNR8Gpkszn449Hhk2erdYbv9rteRIZvL9C3j6v4cFWOBjib3o6OeROxiWI8Eon7l5goxgKXSPC2HIm48rtTCuxW8pv3x6PcclaXhPAh6dnl3Oj4/TfwWYR3euC4ohiZNzm9TN4WxsvoMTsVg3BZ6F0C3wPBHj95kMtldWUOrPFQ9Gwu9+DJYyAfyMflFXH+O1lALhR9VhTpRUR+FH2epbflq9MkUuzk6bG0bISSS5JC/iwZy9LxhxNKvdN916VPYJP7j+W/iR4A+pswgXRCFqITsqDub1KSfXOcm7eOuqULhhVGTFjf3PE3lHibVwuOODl5hMtYjIlg1JeFuXI6IUruFbBZ8lb96YPlbPCZijKGYqe7jUqjKRj+giqBd5Cyyw+e1m9R2nlyuhCQ02iInM7IQjwoCzH6R5EiS64eKlk9QCbTFEbpkcn/aVRlosow+ZCDU0bpmmUGyKhnlcNVurI9x5eFmPfsWFAW4hOyMDZK07LgOCABwGaHtVxwLa1RtdtxZadgMWh9lZQL/apKKgyONCqLnW5B0czxd6Rc7RAYD6RC/U9kQZbj0UhcjkeicRlUWkyWY3iJsN8iohzbvw00O3kqZCc4yWiqKpGBdeJD+netTBzBNOyqWqmxD6QIfEIVywUj8DUpKzw9Adrd3gdq8WejJpVFBOA9ll6iAtN/CxFP93IiyvxFnOglisCT9LJHM/5TH5B4sz8qiKSKz5ZMmQw0wdS0YY1hsbvE2W52VCJaE6IjLaefoFBcLpHopFfhqWaPiJ+SUyTa4sMHPp9JpsB+NauqmrbtoUOqJmUumVQtpVqpVJoMvhYjHc3Wa6k+/67i6R0l++DhIpLOCZGF+HiBhbGBDbH17gEQrf4068mmZJvNCnuW0QeKpZqwkmnFxyaUCQz6AUUhpNzsm5rJoQFKf3Gz2acoE5cxHP4Dp1H4PlKYXehtItGOPBFQTKHpEEYnQREcIqqEqGkmC7ZLKppSG267DJu5TdnNraQZmypSR23YY7Y7QtJtLkVvkgXPv4vS+xO+5TsUgg/+cuoSIusUuNxpHaIOBipx+xZnL3lb07SUSPqIxm6QeArZrWlyHoDnaWg6uCyZH4B09X0HsUWZazF2Panh9/0QmbqbKDiizNDiep4c+3pDqQGYTt+wFTa91SSyYG2DUqMKDW+TcqUsEhcppYzKIBumUBvWJEZmWSVxDX7WuLhLueMTWNd3sQk/hAotkguENmAXpmThEtbz2WhsBfBpjmZbqcqAUlIfErVg2gWVOCN8nDEaAFcQsUGh6n2Q25FmG1wA7AEsvwrYBs7QW4js6BnoulOH2SQ5YBe4LMzxcmMALflECpgBJBTp98sq6VBbJEky6VqCVRXLjKV0fdRP9Uc65XgdREV1y80hIzJKToMQDblwLBK69ATW9XRJDPeE5/hI6ilQ7T1fT76qkga8DRqvKjFseoc0gJesNFdokqQYY79J6XcrYMFIBflfMjukPCLE0uKkElDFyvJ7lIhoQBYiYydYCDpoviwsAbTkIYemK9zvQMK52zXT1CnP6P0GXR49A26aYeg7bKAHrEgZ8EiEUarhUtm0CoRsa4ToMEN6wkzkDutAuYjvmfA4i8kCWFeZWnYZrKtM7a68BLqjfrzMBWpY6TKmUdIO6AnD7jfYuhi2LmUyOzt37v3t2xcXa964ePHt3+7d2ZEyWcWwNZvKiUPKmk1IyiUDW5gYy8d11CUOAxD0PMQwu4BUO3mU4zwxhLVusgmtLiHDdAU4idpIKaPv/P7848VZD2Yi4wFT984uPj7/fYevsJFSVRBwcAZUh6s7IDX/JYfgTqNRddZH8tyiOHOL0GkBaPUHHJpgFPBxKaZvTbCOhMiDtAnAlDvfvVg7kz1Ech6v+TFE+WztxXd3pIwEnNjcNgQbHoe2g85qp4c1m6HLPQCB2GRuUTB4iHv8Fvf5DZVHnVNNNw1cD2CzNJVYULCEADJd0nf++nqjx6iVL+HP4veIa1fezbcpQLAKEPRvvP7rji5JlikJNkzkaHRec9hxXGegMzWQewSUu3TG/LbA+W3GZqFe47xmDQcFy2wSxyWOQo1kbdCtaQqQ7Mu1BY8+K629NvzYa+/B9XyrtXWOf22VUKhhLKx9eUfJIKAygZWlr1hFYwdI0xzc8SKCm5HTqaDMfQcS+p5BM/oOUbtW2lVBvBpUWBXDVDL6vZcbkfHatfJFpNT1+TVc29el7xFje3cdSLmXB2tAIhsv78G39YLIhMoEN1RuDvtlEBDOc6hK3rljWYiFycI+UO0pl1BrgC9XrnXBiBJPwIBmHzeAmdZLHrb2XrG1TornZGWLkNJ5/u9F+PF9G2iptr/fY/y48RFoZ1KhFaRamYh9DTwH2dPDEoAD24puYzwQy3DfMsawqbcTi994bqSeholl4n6hqkMwOXQ9Mjv/WIOvye31dU8K5N3drTzJ54kKdIP/i/BC7ZX1FsIuId3wDeNr/3iV4dP2iYoiISkd0rS4nlv+ZjFxEkxbITbuzTF+c0BEH46jIwssTbmCcze0jgqymhG+vohRPO32eZtji7uu60wN11FXQEhaHD8CXLr4WqLowCMp49pKNZH7WwhOeQiaJMwueLEMMNviUUBvWxAUNJtgquR0DUx4ZuflBnI90Ce/Urzm2Lqj9OyoLaHobnnrXkKQGy93MhwbOkvgAao1PwYxjpDlIjM5rjizru4VQHuTEwJDg7UsgDYnBRPs0O+fA8W2SiUUxPZ5kT8XXPHZoS0FlDEpXbdW8Ofnv4O2U4aqWNAsYwRWIxAe5d4AuCsKJY6eB9j6gI8UBVP1GXOKvHVVhA4RR+lKA7ww5U9INLJ7fc4e5I0vTGF2TGI7LxVbVOFt/Amsr9Egbrda8Z0lHn9nP8NVnclxYdRFIDhIrhrMN0sL/I10UL1xXbOlzM4/e/Q5Yqu4u6eGYzP8NMkEtlJL3uPc2fvnTkbSGlRCmLITjDQDqeiroOX8gBA8V5m7upHIUt1bUT3tDLwHojIC3xGgxcAA4PRbW5QEIdisHw6NMGz5rdY52ooiXGIATtELnVilwMgGDrPDQlxY1USiR+NTavjH/hvI6OITxmwQBw8snT/GrIF/lnn1OXDzyve7JTIzfFkz3qjkRytsTekotv8F+pjIn4MyMSCy8OavEnfILeuTRVjV6RxXPO6C1q1T5xpMCpENa+j5p+AwZO68oCZzbxeVvjoHm34XjM6OFIZNpS+2Sw2t+OJOJsiZZdLhrKCPwLDuizP5XvDZFg/Zig5dNWWBlwphskm/lHm1xh4B+l8m08PDJo2AIcWf9Dl0K8pb/+JAL16Nwelp0Ore2+UOFxObPT9e4NgcUG0PeUCOvrbZIAPTSG8jITM7Lzip9kKWlOUckHEotmNj3pqSEsrDChBe/HzHBwdayoUFBmnD15Meg5Lz8uACRGZgYkm8nkweU/1hgu3sa6Afa4YuE/AUMjufi2QlDBUb2xybVDuDx/42j25srF9vTYAzh+ASDyrleIMGPdlHyWQdPA9ZDcgCko07RuB0yN04SVng5paBlMpLoGzxuqTu3ohNymrAb7E7ofzmjZXr3a1rYIvYS6ZBtb7D77jMIV4G03XgcFlgXsnSbTBWXBVaTbADEBhYKVUEFaQ8j+J3iy2qcTtuODbd3Pnh7t21sx+9qH8Wm1NRSQm8FroCC18pmAnugj3sNBrdZpNnFHUwXbd7PE/OfKR34H74dtRKd9DxVhzStYXM7xukiLJfxDk71hBs/6SkAjZp+bufz5bQDf+nnZkjp4PRCGnU4t/d+D2DKToiVjXbti3Li4SNZ4vAcYEcl1tPJB+NQ3jdKrioXx0Q050L9ILaTDzVtK7b/fI03TI7f2FP/PEuufurNI0NndzK0NKtbUKonK+cw/XijqSMnM7IEiYG5bhAjsvdTyYfTyRM7TRE4TJoOP11nIB31mYmh/qXpvRFfBKb9SMnhni2sfFrZhabWzUNDL4Zc+21inCNv9bBIur6JDRwM1FU3XGO6zRx60124iO6XSiD45f57gwZuFSiclBmLo1kCoNAzFfIfef/vnAWot/EgWH6mQf06kj+HLjk7LuMELIfkX1zK3GqsnwvhFg9MAkznzItgIYrqoIc7BbxZ8Gjv2L3O2Ns9s/8t7O7ZxfLM7JQGdqeK2QO8A+7ey3q2F3sZITZIUn1ZP3Kz3EdJBafZkM+BjK6RNdEpuz2iza+YxjbDheJwv1f8If889ufRXLXnsJW3jbHzqpi4Ffy6yyKXXoeuumU/bAIasSzCwD0eHrdcaCtKvrmnSfEvdezhOYEtoX71p/JJDZQEE1pgtetLzwZl2HatVdhhDMg0K+XWY4LrfykJHhD/yhDONJqlehzmlMSpZgjzBSpfE1/uW/OYKuMzEnSSALjBXmlBQIhfgzdfTJBGvbjVBbcy4Qf9k2S7c4GMG57ZQvVG3HtmXkUOwX6JJX7De9HX03TzSlYM6thpii29m67COK1cSeMcMtPFxOXLo1l0AMZha288j9Alny71aKKYDvM9TaUqprS75/hB/6iTWATq0Kos466GyLG1jXYVfll6HNHIKk9muO6wiUN+YjEPaMSaiPSMEI+gmx3lJayP+AKLv0UwGb/PJylM33wkCrHvT0qD2t3wj6ThUW9wnxvFOzVh7AHZ7+MkLwfII/ChIU+DF7doBy3cHeMTZpRqt5AXwIJR6eNfBmmH1BS36EsuBAvPwrBJu28IPnr3XWmZb+wZz8R+Cxd1fhd2cd2w2et2Fgtkxdh0mA8gojLxRwXRFfpkGXPfL1A1K1Wm1qETm3etjwbyq9niA30m3bj53CYNKMn722tgzFc+DpEGpQ0RFxOVCBL4LmFsttzFTT4+ffUIqTC2Do4jLdnDNsPn/okLHeFapHzresiUUP1bw68uN6C4CC7hWmQHZCE9vftEjJG49PU0H/dIGdxcnfph1ALM/EeQ8rFzOSv7YR8YhkZThacy8StRyHTZd5iFC9voeVzhFDjMgXu/p/vAjbSe/vJD2uY/szvUvnfeBuyqNlHtxKX4L+BD1ILmQ2l1Bti1wrXIJNvYx2qgI38/KnPGhAosfywKoZLqlIDDScKS5vJZNiSGp8HpImU+9rNwkC/sk2x9X69kXC6XfUFVQZB+zxM2Swnk5s94aoeqnklZLf8Srvtk874JOkwrkd1/cM81YbzghH2kOVLu9d5YLiQtwYHM9kT9hOLT8LY7d4ZWf/7OJEFmrX/KdVlPFqKokvy7/nSYKDz4nkiu+1Su0TO7oUx3JPFxD5iex+G7U8iplj85B6SbqDdTDrjkboRvYluijV0JtI8aB7EP4Vhe4rYQIUchmCTvsKvFlv54EzRlH0TKwHdfgEr0vttzoesUYOEjK/CLMMhKBHhMtxiKd8yWk2mP+SufgPpjEc91Du/hGksuKtVnRBkhHwbgk0Hq3UJ2OoPQtYAjGnoiKWsuQJrPEJJUA/DLINk938Jn5G8CHkX/UE9cSqcJk9CsV3MmUkemPOsEobZ4FqERCiSaXbjcyaEkAbtmPfGzH/RH5wkT4XN5OpRCH/sbMybisS3zXCGMn7AKPnfsxpJ1wuxudORjR1BqvV1STIt3DKklQjK0WpiU7idXKVOrzL5vBuwEbXB481pCPidsxmySVatos6fDbEZBTI0hC5usbuYHkJsyduIjdYl1NJW8IE3YQMXd1sICXp/QNx/TAuLXhurtHBsdzCvmjJrZceSTLeM7hh6Sbc9utkdt7KtaYZHvZuxEdKc9QlpKDjrW1qdm2ciG6/G2BSJYZNGq8m6j42SvVIYMasu3YhNdbZnnSb9D5gh9npGV0pW9xN0C2ITprEhEYV+F3VZudHHgrWbsXVrIaJqYszwy19mJUGy+uGKzcPG1tQCbLbO6aaMAmsqSIbilpsdkdDN+JuwVUZhNZXSCLzy2MaPYS60oTXj80kHsgDYtkfDsjNKpzm2I6Sbr0OkmuNo5rDgErw7F1u8aoaaS/0n3BKKhNCNkW6e5vWwYWW87JQd4mPbFE4TJw84trKrpdGuYE3Pzlo4ssH9UPUBUvpvuL1GwrEBdK05m41l4+6OoKfGVG2gCmC617dZitERu/B9t4ke+M6PYdOUh3MtFmKLnJHQNaWDZmrDFhbsgiT0C96ge/hgsyg2ZuuNURWAyZ2CRgkjfTs7SSwkvzHGBtrtl8hcugk03RhqHb7FrLRumgYbrLaJ2vqDRBI3yIwCylKj7xvL5zNzdKdTsxNDOeqRjdhN2JB0YU7Sc8SijbBWcrzTS32kd8y3tLrEGdQsf48RfcvAUNXOMLTieTyMn8ndT2ATdCtVnoaGvqU5hD/XFGXk6f7se/Qtr5hPLtUKaeo4SoqFCg6j+uAETeNTMbH+mwrYDm/EBjQQBuNZ88WtFYzs9RqwUxlrPgY1xjXMJ/diGcWgmxFWbVgtYxQPgioXt1rU8VUb0hzpDI7cIaxpiBcyOdAv59CuW+cQj6ztZMwKSKchYflyg+3X5J4l6z2ht5mss/kUQ7P73Y7KKnP0z0nxeqtI84Lq8JOJBBz6/yyd3Q1Nk04MU+gycV3fbRcxBlTSTplW5uI+MtuDXq4nN5eEhdPEInUqjFF/gP6fA4wGVMq+jsi7xXybRjNOeC5takj3FzbUT0bOQASNr2vxfI9EXmf1vsqTGhDw0x1PScA8vuBCXI/7igY1evFBtSKSioVO7BlZaV3zupjqTSLqj/tnG+Rs9MnXYPkQGWhGVtSz3zOArcKL2Kosq2wc30pcugJN4C9j5sl1GkNh2yFugUorDZ7zvGosFpYFm8X2yy+k90lskkSj5yLbVlzbwZo/tWDruHFTYcXBmPE9cARylUg+w6SDOdQ13EgbjCx6fEN6jV9dOWchauXTmSQMgERyFuJ1Tg6b5fH3rtuYf38tgbUdELU51DStqjr068vPkon9BSHqJLgnYggDlZT76MChJGe+7oE07Jb4Llv/P8jW3MdMDRebuWd89BGb8Ty/3tpjuUHFAvUmOmWXZ7zRQ0oQWYiWNxN1ZDgsryJit9toVDq4lSVBqJUvsk0KGOWwozA4xoEGxjLqT7zoI2WE2zfJ4PkQFpVf0ABQkZo0DBMZX+vHdax3ECIO3zHC0iVaUiK68MOmkoq1ZNe7TOK/CBUHyUx7DEb3xDfus39onXI6NBwzt+ls8h7llchrXcAkkGLW+tVqivusmHE4kEWBIMM9RE9aTzWb1UK/0K24VM1kXm2Q/DnLLiLmkAShZCrVOK9BEXJ/gSDnj6yHjagDYdZrUQRmC1fa51vrefDHM0a/YIPOUnTL8i3WQ2Q3tveRXKSpZsO29FTFAXZwO8gu+reqnC+1V84Z4QYzhDN08BDUFMOWuR9h+44eNgwrZvxQk1v7VvG83ZbV18ARqlwuKEEaS7XFxGYkGsX9rMvErfdoGsxUBV/KGWxLGnIX5rnUVqvN8zXylDjobKPSw2YcqiSy8YcewAaOTXpSa5sF7sGtXON6nN3LSAZOUm6OxjVdufeo3eJx3BPf5zUOWpnITndYM02IsRXkgo/Ab0XfNJeDeoTvtAWwQSxzV/0pgA1HvBnMKUqan3kQV9oi+YhKTel3cKkGI096sNZh32X1vXI9SX1ffQhKxsbVNM1qZ9vi+ej8Ct/gIdv+qkr2iBtFH5sOEcFd8tsUNtBKqTFFwBOj3yqx+TbeZhQNbLyWHrjoUQz9XEid1oLiIadLvrerM7/WsFJg8bGCWf8yjtRf5yWCDt+Sk0zjC8dzr4N0W1OnsSEvNGrcizH6Iv1W8ftz3MmOf6noo3LKwgqOGoYTHbow6Ltd+vW9PSx8G7NRCjVQh3RNIXMH00l75yVOA1arapjbAefOw2b+WSUXY2xjH1IlS1/QhfVqCQhpb+2WiuTiTgYCLObkKLZVbdAjJVIWFO8VrbekRVxo73nBoJlGNioP7TgWQ2a+OsOqYsJ3xdW0AcQddoIhiS+nb5eCdJtwTdUyes12ldER2OQa3vbseQaYrTyuUGCciXb+NELPL9D6kAOv4kcZ4fkMR01ZZoFgeb/+USWgh/LnTFo7hj3t83vYBPOQXCx5+bJJbDAGNbvPVBsW1pTaRKbbbPrIgaUMyjJKwjsncD4rwaRBMIDGbkFRY5oyKmOJUOYeBqor6+dYf4U7vN3pMNPHJu1s3O0dm3OwESfVYSu8h4VqIllje87mEDywQIIHo796oL43KoPd+oyWFQ3FsmGCG9W1hw7WrgiZv56hXd5lddAh8aWPTcjsfFxY4A7/LDY+8q12Cyscz/6aYclKa1uVA1t52c9AEpzAGXYZooYkDVrtBpbLgkPVcVBSwYHRX8ZIsXVdnPOsADYh+8dClBdqanPTM+Dpg1sZ+1KXjKFum4YOisX17YcySkKkMFHT6CLhkOMUXY3bul1xHVhbMHAY1XwUvW3iT2BT/jhbIGxfPxxbfgWdVQhgxH/uZPCkhjMo9NGj7HjGGmu3D6ZqGqNc/6J6HNjbYifdT5t2oQxPyrzy8tLFdsjzAtj0n/aPgQbKXGzFa4gQ4EVpVSP3SNxyo+p4J8yyR/VkojdZ6x7F4t5vUI1QNw4MoaUowHZUVjN3aG6e5L9fYXUFc+n224ZZVfHwkaCFZ2bOS+doR0EOJMvWtGF1wAvqytTkSPoz4DZ5+txu73Zykeo4I+3SqigJdznL1BIwYc2fQ0C5fiO2ow0BYk00Pdpsyl7eQxNfBPZYu5cxjOqgoBmWXUv3IXxiB3CE7PFisr40c4Ydi0FPqOBA2DACP0QHPdbgPJq5B8ta2sLwQy7l52NLr4F/XcG6pbCaRgw9sAb54l7GHCK5BtTU6yZECuw8jnICum3i3C4oYbg4txPJp/yYjEJDHlKhGxG65au5Xay/DuwNTmGTRhe6oNTQlwrDlr/OY1EHUM2sgcZ1VNU/fsdG7mkycRtLonld9LjWHY98PPBSySaEPl3qQJjDLharYvVxsUTyf9/L78nzsNVwb0qishDExrSiXMITNfKLOxkj7ZCqBu7AxHFjIftgEUsIFqbrewEbuCNguXiF8tBVB9QttPsuHvvDqm1kod31lTZRt/ZCsQnC76G17nn28V2we/HPX2UUvYzBuNZRR5o9dnil5cdJEIQANu8ceSwSx8KkD2xVjW1Spt47aG3iDHUJy3z/9wzTBCu4dVk6l2ewQVSbwaMLtOlEAFtJlnklGNj3f+xkBKuBSSNzW3U6ncG2fwYv9wFc8SX/ZJFX08jPKsKqJtmq6inSAbJJWlUGaOAEp21Yq68w1F8n4hYWwpaACqzU38Zx//59w9AN4VVtfO6DLqR6jcek2L/WvlIky8JjshVzyBN8/OgXrGgS3F0nEqh1p8cDUBYiogxmNZmgGR3QcmpVswxQIx3MPnVoDiVz5yOayWILuXp3a3eLBpnz9zWKIDWt9i6QeBdrgxc+gsNW63YNfOOyGq8OC4NOucxMgi7Asw/wkC4/nRiNTJ7bVWFVv8myM1RE7hYqKunUDFrPkWKnjJ5TeQWmzv/rHAwQ0C4otaoagFps78Jabl3vgbOGNm/tbzsZrV8mjilgNa26remmbY2YcyBlwVhtLtBzu7x3yfS53aV6YvEJ9eSsAqX5wFZocNTlcUz2zkt2BHBrVy7JQL/iOaG1yXl6TIwuY5ESDMiL/+VbYnEFq5Jf3slaI5R+5GM7JfKD0iwXKGElTb03dVZx6rgsaOBbbyg4c9hwIKCRBMx4dvyDURn96xdnlCrgqa+09q73iHreypPS7vlunpbaw5LTahyIQUlLJrTw8+zFPSljpcC3SdmKCZOaKTzF7btGuTe3QOtO96uZ6kGEdjXJTirqpmkaGHCXiVsL6AlA9/EsThNg4CYCrPU2ZoRKu7KqImAw6Cs0f7XS2qUYxbOPX+MRngKE+hoITBXtgTmMQajgnfN8BHJw4IacYedyyptm4AnPwBFsGrcVAiG9okiZnXsv7qK2A+MIS3q911pnpxPyra1dIreKLZZb28KljW+8uLejA931lKpWbXtYIS6NM8FscbuQQ+/jdPZMMZMF78wdnh4HcKu+faDHgbuBdK9RGwoS0O7t84sz3MqQwSkjJVCu6/h/awsW8jy/0ua8Fzu7eP7WXAa9Ihn0rHgajz0yyTQkXouYPYLI6jSO/Rwme5vMntvFE8UnNQ5OB6+kY4yTFZjl7uKUGSDel2sbbKdFFpnCWCliWFzk3kBs4+LLezuZrNAsy2IlrStWHOIEp6CBktN0btwAWg0s/G1GKo5tfIadt6iJ8z414hWAWz1i4PDYbnW864GRB4nz1KSkA/VeXmz0IlMOkRqP9DYuXj5/q+PRTjCe5YpLGjqtGOxohgCRsuMXMlOqbfZ4yxr/EmNx/XQ/B6cHLslJmgqEZDQhZPYqVjQ8TC07VGgNPLGZySh4FPsjnsTeYCDR3vIAAAXRSURBVANPY3/Ew9hKJkMNcoc0bS1dqRoQgjaIPDJQybmeC5IbIdWW5p1hj9IzxdHxGXYXKXdyzMDhrjE/YIsqs5smZcRm9J0uxahkwAXTjZ1Xr169hfHq1Q5t4uT1zlBGolizTVPCNBbWk3d0UHINT/Bp4wQ8WuT1c5g6wz7bTCmGlKs/Yk6JWasQEdPXWlMFJQCWlga9DYjyFbzLaApgjAwOybA0zar1eUZMMkTSaHYblQ7uB4GBl13iFry6pmU86nx7yQ3r5hR6hh0XmJ7+f8rawChmFbBJZhO9Ta1KjxdLgkt3HYw+DUMUY9RPDWmLH6XfbJRdUSU8QWNVPTas1CTJaGCIz+VeoW1ENnszfX7k8Rn2QJurceMdAHfriZJl6wq+OXg2eExlu4tcjZ0m6N4SxLMDS9CNAS1EKNjshlqudP3jbmahO+hWC/CJPp706Po5L135gL0mYu64tc/keefQngm0f8hlIrH4OJ1l9o62xmkqAxcUWteg1c0QXacNiMpwq6RC5Eazgyl4xDas1YRx1ZJkgltkmtzNVfzjDNnRY9a2xm9NNs1vN/RdOQDDXz/knrAyqjQ1Sat1XbqIGriuXRDAvugOYc3xcLUF7grmhAjpWybwnKckpFoXtJA1ctR+wPJJy4f1xUTiwJEn+64E5dTrvjW++DrGucJGOk8kJnG6wM5hVdCVU8D+pwtqx6iCZGAwOtDQmjnxkaK7pForNCtlr7ZfHwKpR9vwmUATr6z0GW2nIweeHecXDmCuLLD4FSVicfXNMkuQMSKUERu4TU6t5qjpBunaksGbKhhDEBm9w9xhX4PRNhCY+R2nsvTlN6sA7bTn+mIw0Y9LDpzb5b5lNKjsKAPI2Bgm+dkoO16gDsa5JkoEhIlVl/QNZUQIM43IZMaAOINqPz0u3JeMfnewPfK3h5Xs6DNs83PAnz3Zm87rCUPkWT9Enex5dYWkS77XPeNvDLd1CY+WNC3QHy5RNUmpEUKVszmEdQRVU7FMQ1HGm0ySbgXiqazyPkmJ5tDz8zfwW9B/82RhYpWXsBvX4upxNsvDQ3h/qebIEHwZ4Opi/lhT6QarMXQbIJVVtTwCz0+faGPmw8wax9gvrH7gtbH6ZG+6mQZO8XEHG95f7eFxLnAqr48uHR63QjWGRRLYN6cC7I7JcLG63Rx03ObMTrqUzR0/pH3Wrtw5LRqDvZvm9vkJ9mmkfenqDx94tMNcuUBz8uKQNxxyB11s02AICviM1HuTq8Y0suyDh2CjErevJnrTze3/BvyoEr9PIx4ap/zoyQJPgTm0j9Otx29qy8EdNzPNjmYatQZGPmWMTiSjWxl0t4c1bXL/S1muHT5Gmt1+F5x8ShZ4nEWbmgV6rImsx5oYmeyxxm47vXe0P+Pqh1ou0KDOOxWjK+l+n3cwk8C+oTBMAMvmah9oX7r6uyWviVqEn58P6bHG4tOZHkTq3D6N7zZpt81nh0fLM0fN0E/yeX/qppRdPjr8hnbi3DyIOv9tn8b/qGep29un3UAXV58dSstZPUwOpyHrRnZZOnx2skg7hO4vuTc0RP1/9ix1e5ebrFfp4w+PjvTl3A34sPmmfvTow2PWu3TzcsmN+k7QTM/SMB8J76ufktNAP1Vnaf+UdnhdTJ48fHKYzi7nctixFDNIkiSxRJKRzeWWzdHhk4cnSUqxxOl+L9hPNUROfZs1llM/b4mN/+gFj5D7uUORZXHobZn3eXLl/cvNpNfq9eTZh/dvHh0/ODoa4UgfPTh+dPj+w7Nxs9fTy33HxS/yKbzJY3xy0X+2PPHs/0YWAv17nd7+u9P6uEVusn6yurr6GP5fPanXk4EmuafvrlTZ8fv3Rv+bnqWf6PU604mVtb+kr+/S1sK3A42F2WD/vH0K9BJdF3xZcbaB5ZxerxPPFsYMFejTOF7zwG3uy3h9nrCXrexEWUfmAwTJxubp6QE2Ze4tEabTWS882o9pmt+meuRO9Sz9P22uFM4n+1E/AAAAAElFTkSuQmCC">
+                    </div>
+                    <div>
+                        <h1 class="text-2xl font-bold text-white">Derma Medika</h1>
+                        <p class="text-sm text-white">Ambulance</p>
+                    </div>
+                </div>
+                <div class="hidden md:flex space-x-6">
+                    <a href="#layanan" class="text-white hover:text-red-600 font-medium transition-colors">Layanan</a>
+                    <a href="#tentang" class="text-white hover:text-red-600 font-medium transition-colors">Tentang Kami</a>
+                    <a href="#kontak" class="text-white hover:text-red-600 font-medium transition-colors">Kontak</a>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <main>
+        <!-- Hero Section -->
+        <section class="relative bg-[#06394E] text-white py-20">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="grid md:grid-cols-2 gap-12 items-center">
+                    <div class="slide-in">
+                        <h2 class="text-5xl font-bold mb-6">Respons Darurat Cepat</h2>
+                        <p class="text-xl mb-8 text-red-100">Layanan ambulans profesional 24 jam dengan tim medis berpengalaman. Siap melayani dalam situasi darurat kapan saja.</p>
+                        <div class="space-y-4">
+                            <button onclick="callWhatsApp()" class="pulse-animation emergency-glow bg-[#DD212F] text-white px-8 py-4 rounded-full text-xl font-bold hover:bg-red-900 transition-all duration-300 w-full md:w-auto">
+                                🚨 PANGGIL SEKARANG
+                            </button>
+                            <p class="text-red-100 text-sm">* Tekan tombol untuk chat WhatsApp</p>
+                        </div>
+                    </div>
+                    <div class="flex justify-center">
+                    <img src="https://mazayaambulance.com/wp-content/uploads/2024/05/trh5r.jpg" alt="Ambulance" class="w-80 h-60 shadow-2xl object-cover">
+                </div>
+            </div>
+        </section>
+
+
+
+        <!-- Services Section -->
+        <section id="layanan" class="py-16 bg-white">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="text-center mb-12">
+                    <h3 class="text-4xl font-bold text-gray-900 mb-4">Layanan Kami</h3>
+                    <p class="text-xl text-gray-600">Berbagai layanan ambulans dan kedukaan untuk kebutuhan Anda</p>
+                </div>
+                
+                <!-- Ambulance Services -->
+                <div class="mb-16">
+                    <h4 class="text-3xl font-bold text-gray-900 mb-8 text-center">Layanan Ambulans</h4>
+                    <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-6">
+                        <div class="bg-gradient-to-br from-red-50 to-red-100 p-6 rounded-xl shadow-lg hover:shadow-xl transition-all duration-300">
+                            <div class="text-4xl mb-4">🚑</div>
+                            <h5 class="text-lg font-bold text-gray-900 mb-3">Ambulance Mini ICU</h5>
+                            <p class="text-sm text-gray-700 mb-3">Dilengkapi ventilator dan inkubator untuk perawatan intensif</p>
+                            <ul class="text-xs text-gray-600 space-y-1 mb-4">
+                                <li>✓ Ventilator</li>
+                                <li>✓ Inkubator</li>
+                                <li>✓ Monitor vital signs</li>
+                            </ul>
+                            <button onclick="contactWhatsApp('Ambulance Mini ICU')" class="w-full bg-red-600 text-white py-2 px-4 rounded-lg text-sm font-semibold hover:bg-red-700 transition-colors">
+                                Hubungi Sekarang
+                            </button>
+                        </div>
+                        <div class="bg-gradient-to-br from-blue-50 to-blue-100 p-6 rounded-xl shadow-lg hover:shadow-xl transition-all duration-300">
+                            <div class="text-4xl mb-4">🌍</div>
+                            <h5 class="text-lg font-bold text-gray-900 mb-3">Ambulance Dalam &amp; Luar Kota</h5>
+                            <p class="text-sm text-gray-700 mb-3">Layanan transportasi medis jarak jauh</p>
+                            <ul class="text-xs text-gray-600 space-y-1 mb-4">
+                                <li>✓ Antar kota</li>
+                                <li>✓ Antar provinsi</li>
+                                <li>✓ Tim medis berpengalaman</li>
+                            </ul>
+                            <button onclick="contactWhatsApp('Ambulance Dalam &amp; Luar Kota')" class="w-full bg-blue-600 text-white py-2 px-4 rounded-lg text-sm font-semibold hover:bg-blue-700 transition-colors">
+                                Hubungi Sekarang
+                            </button>
+                        </div>
+                        <div class="bg-gradient-to-br from-purple-50 to-purple-100 p-6 rounded-xl shadow-lg hover:shadow-xl transition-all duration-300">
+                            <div class="text-4xl mb-4">👑</div>
+                            <h5 class="text-lg font-bold text-gray-900 mb-3">Ambulance VIP</h5>
+                            <p class="text-sm text-gray-700 mb-3">Layanan premium dengan fasilitas mewah</p>
+                            <ul class="text-xs text-gray-600 space-y-1 mb-4">
+                                <li>✓ Interior mewah</li>
+                                <li>✓ AC khusus</li>
+                                <li>✓ Pelayanan eksklusif</li>
+                            </ul>
+                            <button onclick="contactWhatsApp('Ambulance VIP')" class="w-full bg-purple-600 text-white py-2 px-4 rounded-lg text-sm font-semibold hover:bg-purple-700 transition-colors">
+                                Hubungi Sekarang
+                            </button>
+                        </div>
+                        <div class="bg-gradient-to-br from-yellow-50 to-yellow-100 p-6 rounded-xl shadow-lg hover:shadow-xl transition-all duration-300">
+                            <div class="text-4xl mb-4">🎪</div>
+                            <h5 class="text-lg font-bold text-gray-900 mb-3">Ambulance Standby Event</h5>
+                            <p class="text-sm text-gray-700 mb-3">Siaga medis untuk acara dan konser</p>
+                            <ul class="text-xs text-gray-600 space-y-1 mb-4">
+                                <li>✓ Standby acara</li>
+                                <li>✓ Konser musik</li>
+                                <li>✓ Event olahraga</li>
+                            </ul>
+                            <button onclick="contactWhatsApp('Ambulance Standby Event')" class="w-full bg-yellow-600 text-white py-2 px-4 rounded-lg text-sm font-semibold hover:bg-yellow-700 transition-colors">
+                                Hubungi Sekarang
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Funeral Services -->
+                <div>
+                    <h4 class="text-3xl font-bold text-gray-900 mb-8 text-center">Layanan Kedukaan</h4>
+                    <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-6">
+                        <div class="bg-gradient-to-br from-gray-50 to-gray-100 p-6 rounded-xl shadow-lg hover:shadow-xl transition-all duration-300">
+                            <div class="text-4xl mb-4">🚐</div>
+                            <h5 class="text-lg font-bold text-gray-900 mb-3">Mobil Jenazah VIP</h5>
+                            <p class="text-sm text-gray-700 mb-3">Layanan pemakaman dengan fasilitas premium dan penuh kehormatan</p>
+                            <ul class="text-xs text-gray-600 space-y-1 mb-4">
+                                <li>✓ Interior mewah</li>
+                                <li>✓ Peti mati berkualitas</li>
+                                <li>✓ Pelayanan terhormat</li>
+                            </ul>
+                            <button onclick="contactWhatsApp('Mobil Jenazah VIP')" class="w-full bg-gray-600 text-white py-2 px-4 rounded-lg text-sm font-semibold hover:bg-gray-700 transition-colors">
+                                Hubungi Sekarang
+                            </button>
+                        </div>
+                        <div class="bg-gradient-to-br from-indigo-50 to-indigo-100 p-6 rounded-xl shadow-lg hover:shadow-xl transition-all duration-300">
+                            <div class="text-4xl mb-4">🛣️</div>
+                            <h5 class="text-lg font-bold text-gray-900 mb-3">Mobil Jenazah Luar Kota</h5>
+                            <p class="text-sm text-gray-700 mb-3">Transportasi jenazah antar kota dan provinsi dengan aman</p>
+                            <ul class="text-xs text-gray-600 space-y-1 mb-4">
+                                <li>✓ Jarak jauh</li>
+                                <li>✓ Pendingin khusus</li>
+                                <li>✓ Dokumentasi lengkap</li>
+                            </ul>
+                            <button onclick="contactWhatsApp('Mobil Jenazah Luar Kota')" class="w-full bg-indigo-600 text-white py-2 px-4 rounded-lg text-sm font-semibold hover:bg-indigo-700 transition-colors">
+                                Hubungi Sekarang
+                            </button>
+                        </div>
+                        <div class="bg-gradient-to-br from-teal-50 to-teal-100 p-6 rounded-xl shadow-lg hover:shadow-xl transition-all duration-300">
+                            <div class="text-4xl mb-4">✈️</div>
+                            <h5 class="text-lg font-bold text-gray-900 mb-3">Pelayanan Kedukaan &amp; Cargo</h5>
+                            <p class="text-sm text-gray-700 mb-3">Layanan lengkap kedukaan dan pengiriman jenazah via udara</p>
+                            <ul class="text-xs text-gray-600 space-y-1 mb-4">
+                                <li>✓ Cargo jenazah</li>
+                                <li>✓ Pengurusan dokumen</li>
+                                <li>✓ Koordinasi bandara</li>
+                            </ul>
+                            <button onclick="contactWhatsApp('Pelayanan Kedukaan &amp; Cargo')" class="w-full bg-teal-600 text-white py-2 px-4 rounded-lg text-sm font-semibold hover:bg-teal-700 transition-colors">
+                                Hubungi Sekarang
+                            </button>
+                        </div>
+                        <div class="bg-gradient-to-br from-amber-50 to-amber-100 p-6 rounded-xl shadow-lg hover:shadow-xl transition-all duration-300">
+                            <div class="text-4xl mb-4">⚰️</div>
+                            <h5 class="text-lg font-bold text-gray-900 mb-3">Peti Mati</h5>
+                            <p class="text-sm text-gray-700 mb-3">Berbagai pilihan peti mati berkualitas dengan desain yang terhormat</p>
+                            <ul class="text-xs text-gray-600 space-y-1 mb-4">
+                                <li>✓ Kayu berkualitas</li>
+                                <li>✓ Desain elegan</li>
+                                <li>✓ Berbagai ukuran</li>
+                            </ul>
+                            <button onclick="contactWhatsApp('Peti Mati')" class="w-full bg-amber-600 text-white py-2 px-4 rounded-lg text-sm font-semibold hover:bg-amber-700 transition-colors">
+                                Hubungi Sekarang
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Gallery Section -->
+        <section class="py-16 bg-gray-50">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="text-center mb-12">
+                    <h3 class="text-4xl font-bold text-gray-900 mb-4">Galeri Kami</h3>
+                    <p class="text-xl text-gray-600">Dokumentasi layanan dan fasilitas ambulans terbaik kami</p>
+                </div>
+                
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                    <!-- Gallery Item 1 -->
+                    <div class="group relative overflow-hidden rounded-xl shadow-lg hover:shadow-2xl transition-all duration-300">
+                        <div class="aspect-w-16 aspect-h-12 bg-gradient-to-br from-red-100 to-red-200 flex items-center justify-center">
+                            <div class="text-center p-8">
+                                <div class="text-6xl mb-4">🚑</div>
+                                <h4 class="text-lg font-bold text-gray-800">Ambulans Mini ICU</h4>
+                                <p class="text-sm text-gray-600 mt-2">Fasilitas lengkap untuk perawatan intensif</p>
+                            </div>
+                        </div>
+                        <div class="absolute inset-0 bg-black bg-opacity-0 group-hover:bg-opacity-20 transition-all duration-300"></div>
+                    </div>
+
+                    <!-- Gallery Item 2 -->
+                    <div class="group relative overflow-hidden rounded-xl shadow-lg hover:shadow-2xl transition-all duration-300">
+                        <div class="aspect-w-16 aspect-h-12 bg-gradient-to-br from-blue-100 to-blue-200 flex items-center justify-center">
+                            <div class="text-center p-8">
+                                <div class="text-6xl mb-4">👨‍⚕️</div>
+                                <h4 class="text-lg font-bold text-gray-800">Tim Medis Profesional</h4>
+                                <p class="text-sm text-gray-600 mt-2">Dokter dan paramedis berpengalaman</p>
+                            </div>
+                        </div>
+                        <div class="absolute inset-0 bg-black bg-opacity-0 group-hover:bg-opacity-20 transition-all duration-300"></div>
+                    </div>
+
+                    <!-- Gallery Item 3 -->
+                    <div class="group relative overflow-hidden rounded-xl shadow-lg hover:shadow-2xl transition-all duration-300">
+                        <div class="aspect-w-16 aspect-h-12 bg-gradient-to-br from-purple-100 to-purple-200 flex items-center justify-center">
+                            <div class="text-center p-8">
+                                <div class="text-6xl mb-4">🏥</div>
+                                <h4 class="text-lg font-bold text-gray-800">Interior Ambulans VIP</h4>
+                                <p class="text-sm text-gray-600 mt-2">Kenyamanan maksimal untuk pasien</p>
+                            </div>
+                        </div>
+                        <div class="absolute inset-0 bg-black bg-opacity-0 group-hover:bg-opacity-20 transition-all duration-300"></div>
+                    </div>
+
+                    <!-- Gallery Item 4 -->
+                    <div class="group relative overflow-hidden rounded-xl shadow-lg hover:shadow-2xl transition-all duration-300">
+                        <div class="aspect-w-16 aspect-h-12 bg-gradient-to-br from-green-100 to-green-200 flex items-center justify-center">
+                            <div class="text-center p-8">
+                                <div class="text-6xl mb-4">⚡</div>
+                                <h4 class="text-lg font-bold text-gray-800">Respons Cepat 24/7</h4>
+                                <p class="text-sm text-gray-600 mt-2">Siaga darurat setiap saat</p>
+                            </div>
+                        </div>
+                        <div class="absolute inset-0 bg-black bg-opacity-0 group-hover:bg-opacity-20 transition-all duration-300"></div>
+                    </div>
+
+                    <!-- Gallery Item 5 -->
+                    <div class="group relative overflow-hidden rounded-xl shadow-lg hover:shadow-2xl transition-all duration-300">
+                        <div class="aspect-w-16 aspect-h-12 bg-gradient-to-br from-yellow-100 to-yellow-200 flex items-center justify-center">
+                            <div class="text-center p-8">
+                                <div class="text-6xl mb-4">🔧</div>
+                                <h4 class="text-lg font-bold text-gray-800">Peralatan Medis Modern</h4>
+                                <p class="text-sm text-gray-600 mt-2">Teknologi terdepan untuk penanganan darurat</p>
+                            </div>
+                        </div>
+                        <div class="absolute inset-0 bg-black bg-opacity-0 group-hover:bg-opacity-20 transition-all duration-300"></div>
+                    </div>
+
+                    <!-- Gallery Item 6 -->
+                    <div class="group relative overflow-hidden rounded-xl shadow-lg hover:shadow-2xl transition-all duration-300">
+                        <div class="aspect-w-16 aspect-h-12 bg-gradient-to-br from-indigo-100 to-indigo-200 flex items-center justify-center">
+                            <div class="text-center p-8">
+                                <div class="text-6xl mb-4">🚐</div>
+                                <h4 class="text-lg font-bold text-gray-800">Armada Lengkap</h4>
+                                <p class="text-sm text-gray-600 mt-2">Berbagai jenis ambulans sesuai kebutuhan</p>
+                            </div>
+                        </div>
+                        <div class="absolute inset-0 bg-black bg-opacity-0 group-hover:bg-opacity-20 transition-all duration-300"></div>
+                    </div>
+                </div>
+
+
+            </div>
+        </section>
+
+        <!-- About Section -->
+        <section id="tentang" class="py-16 bg-white">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="grid md:grid-cols-2 gap-12 items-center">
+                    <div>
+                        <h3 class="text-4xl font-bold text-gray-900 mb-6">Tentang MediCare Ambulans</h3>
+                        <p class="text-lg text-gray-700 mb-6">Dengan pengalaman lebih dari 15 tahun, kami telah melayani ribuan pasien dengan standar pelayanan medis terbaik. Tim kami terdiri dari paramedis bersertifikat dan dokter berpengalaman.</p>
+                        <div class="grid grid-cols-2 gap-6 mb-8">
+                            <div class="text-center">
+                                <div class="text-3xl font-bold text-red-600">15+</div>
+                                <div class="text-gray-600">Tahun Pengalaman</div>
+                            </div>
+                            <div class="text-center">
+                                <div class="text-3xl font-bold text-red-600">50+</div>
+                                <div class="text-gray-600">Tim Medis</div>
+                            </div>
+                            <div class="text-center">
+                                <div class="text-3xl font-bold text-red-600">24/7</div>
+                                <div class="text-gray-600">Layanan Siaga</div>
+                            </div>
+                            <div class="text-center">
+                                <div class="text-3xl font-bold text-red-600">10K+</div>
+                                <div class="text-gray-600">Pasien Dilayani</div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="bg-white p-8 rounded-xl shadow-lg">
+                        <h4 class="text-2xl font-bold text-gray-900 mb-6">Sertifikasi &amp; Standar</h4>
+                        <div class="space-y-4">
+                            <div class="flex items-center space-x-3">
+                                <div class="w-8 h-8 bg-green-100 rounded-full flex items-center justify-center">
+                                    <svg class="w-5 h-5 text-green-600" fill="currentColor" viewBox="0 0 20 20">
+                                        <path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/>
+                                    </svg>
+                                </div>
+                                <span class="text-gray-700">Sertifikat ISO 9001:2015</span>
+                            </div>
+                            <div class="flex items-center space-x-3">
+                                <div class="w-8 h-8 bg-green-100 rounded-full flex items-center justify-center">
+                                    <svg class="w-5 h-5 text-green-600" fill="currentColor" viewBox="0 0 20 20">
+                                        <path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/>
+                                    </svg>
+                                </div>
+                                <span class="text-gray-700">Akreditasi Kemenkes RI</span>
+                            </div>
+                            <div class="flex items-center space-x-3">
+                                <div class="w-8 h-8 bg-green-100 rounded-full flex items-center justify-center">
+                                    <svg class="w-5 h-5 text-green-600" fill="currentColor" viewBox="0 0 20 20">
+                                        <path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/>
+                                    </svg>
+                                </div>
+                                <span class="text-gray-700">Standar Internasional EMS</span>
+                            </div>
+                            <div class="flex items-center space-x-3">
+                                <div class="w-8 h-8 bg-green-100 rounded-full flex items-center justify-center">
+                                    <svg class="w-5 h-5 text-green-600" fill="currentColor" viewBox="0 0 20 20">
+                                        <path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/>
+                                    </svg>
+                                </div>
+                                <span class="text-gray-700">Asuransi Kesehatan Nasional</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Contact Section -->
+        <section id="kontak" class="py-16 bg-gray-50">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="text-center mb-12">
+                    <h3 class="text-4xl font-bold text-gray-900 mb-4">Hubungi Kami</h3>
+                    <p class="text-xl text-gray-600">Kami siap melayani Anda 24 jam setiap hari</p>
+                </div>
+                <div class="grid md:grid-cols-2 gap-12">
+                    <div>
+                        <div class="bg-gradient-to-br from-red-50 to-red-100 p-8 rounded-xl">
+                            <h4 class="text-2xl font-bold text-gray-900 mb-6">Informasi Kontak</h4>
+                            <div class="space-y-4">
+                                <div class="flex items-center space-x-4">
+                                    <div class="w-12 h-12 bg-red-600 rounded-full flex items-center justify-center">
+                                        <svg class="w-6 h-6 text-white" fill="currentColor" viewBox="0 0 20 20">
+                                            <path d="M2 3a1 1 0 011-1h2.153a1 1 0 01.986.836l.74 4.435a1 1 0 01-.54 1.06l-1.548.773a11.037 11.037 0 006.105 6.105l.774-1.548a1 1 0 011.059-.54l4.435.74a1 1 0 01.836.986V17a1 1 0 01-1 1h-2C7.82 18 2 12.18 2 5V3z"/>
+                                        </svg>
+                                    </div>
+                                    <div>
+                                        <div class="font-semibold text-gray-900">Darurat 24 Jam</div>
+                                        <div class="text-2xl font-bold text-red-600">119</div>
+                                    </div>
+                                </div>
+                                <div class="flex items-center space-x-4">
+                                    <div class="w-12 h-12 bg-blue-600 rounded-full flex items-center justify-center">
+                                        <svg class="w-6 h-6 text-white" fill="currentColor" viewBox="0 0 20 20">
+                                            <path d="M2.003 5.884L10 9.882l7.997-3.998A2 2 0 0016 4H4a2 2 0 00-1.997 1.884z"/>
+                                            <path d="M18 8.118l-8 4-8-4V14a2 2 0 002 2h12a2 2 0 002-2V8.118z"/>
+                                        </svg>
+                                    </div>
+                                    <div>
+                                        <div class="font-semibold text-gray-900">Email</div>
+                                        <div class="text-blue-600">info@medicareambulans.com</div>
+                                    </div>
+                                </div>
+                                <div class="flex items-center space-x-4">
+                                    <div class="w-12 h-12 bg-green-600 rounded-full flex items-center justify-center">
+                                        <svg class="w-6 h-6 text-white" fill="currentColor" viewBox="0 0 20 20">
+                                            <path fill-rule="evenodd" d="M5.05 4.05a7 7 0 119.9 9.9L10 18.9l-4.95-4.95a7 7 0 010-9.9zM10 11a2 2 0 100-4 2 2 0 000 4z" clip-rule="evenodd"/>
+                                        </svg>
+                                    </div>
+                                    <div>
+                                        <div class="font-semibold text-gray-900">Alamat</div>
+                                        <div class="text-gray-600">Jl. Kesehatan No. 123<br />Jakarta Pusat 10110</div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div>
+                        <form onsubmit="submitForm(event)" class="bg-gray-50 p-8 rounded-xl">
+                            <h4 class="text-2xl font-bold text-gray-900 mb-6">Kirim Pesan</h4>
+                            <div class="space-y-4">
+                                <div>
+                                    <label for="nama" class="block text-sm font-medium text-gray-700 mb-2">Nama Lengkap</label>
+                                    <input type="text" id="nama" name="nama" required="required" class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-red-500 focus:border-transparent" />
+                                </div>
+                                <div>
+                                    <label for="telepon" class="block text-sm font-medium text-gray-700 mb-2">Nomor Telepon</label>
+                                    <input type="tel" id="telepon" name="telepon" required="required" class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-red-500 focus:border-transparent" />
+                                </div>
+                                <div>
+                                    <label for="layanan" class="block text-sm font-medium text-gray-700 mb-2">Jenis Layanan</label>
+                                    <select id="layanan" name="layanan" required="required" class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-red-500 focus:border-transparent">
+                                        <option value="">Pilih layanan</option>
+                                        <option value="darurat">Ambulans Darurat</option>
+                                        <option value="transfer">Transfer Pasien</option>
+                                        <option value="rumah">Layanan Rumah</option>
+                                        <option value="konsultasi">Konsultasi</option>
+                                    </select>
+                                </div>
+                                <div>
+                                    <label for="pesan" class="block text-sm font-medium text-gray-700 mb-2">Pesan</label>
+                                    <textarea id="pesan" name="pesan" rows="4" required="required" class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-red-500 focus:border-transparent"></textarea>
+                                </div>
+                                <button type="submit" class="w-full bg-red-600 text-white py-3 px-6 rounded-lg font-semibold hover:bg-red-700 transition-colors">
+                                    Kirim Pesan
+                                </button>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="bg-gray-900 text-white py-12">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid md:grid-cols-4 gap-8">
+                <div>
+                    <div class="flex items-center space-x-3 mb-4">
+                        <div class="w-10 h-10 bg-red-600 rounded-full flex items-center justify-center">
+                            <svg class="w-6 h-6 text-white" fill="currentColor" viewBox="0 0 24 24">
+                                <path d="M12 2L13.09 8.26L20 9L13.09 9.74L12 16L10.91 9.74L4 9L10.91 8.26L12 2M12 21C7.03 21 3 16.97 3 12S7.03 3 12 3 21 7.03 21 12 16.97 21 12 21M12 7C9.24 7 7 9.24 7 12S9.24 17 12 17 17 14.76 17 12 14.76 7 12 7Z"/>
+                            </svg>
+                        </div>
+                        <div>
+                            <h5 class="text-xl font-bold">MediCare Ambulans</h5>
+                            <p class="text-gray-400 text-sm">Layanan Darurat Terpercaya</p>
+                        </div>
+                    </div>
+                    <p class="text-gray-400">Melayani kebutuhan medis darurat Anda dengan profesional dan cepat tanggap 24 jam setiap hari.</p>
+                </div>
+                <div>
+                    <h6 class="text-lg font-semibold mb-4">Layanan</h6>
+                    <ul class="space-y-2 text-gray-400">
+                        <li>Ambulans Darurat</li>
+                        <li>Transfer Pasien</li>
+                        <li>Layanan Rumah</li>
+                        <li>Konsultasi Medis</li>
+                    </ul>
+                </div>
+                <div>
+                    <h6 class="text-lg font-semibold mb-4">Kontak Darurat</h6>
+                    <ul class="space-y-2 text-gray-400">
+                        <li>Darurat: <span class="text-red-400 font-bold">119</span></li>
+                        <li>Reservasi: (021) 555-0123</li>
+                        <li>WhatsApp: 0812-3456-7890</li>
+                        <li>Email: info@medicareambulans.com</li>
+                    </ul>
+                </div>
+                <div>
+                    <h6 class="text-lg font-semibold mb-4">Jam Operasional</h6>
+                    <ul class="space-y-2 text-gray-400">
+                        <li>Darurat: 24 Jam</li>
+                        <li>Reservasi: 06:00 - 22:00</li>
+                        <li>Admin: 08:00 - 17:00</li>
+                        <li>Konsultasi: 24 Jam</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="border-t border-gray-800 mt-8 pt-8 text-center text-gray-400">
+                <p>© 2024 MediCare Ambulans. Semua hak dilindungi.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        function callWhatsApp() {
+            const phoneNumber = '6281289584853';
+            const message = 'Halo, saya ingin sewa ambulance. Mohon info lebih lanjut.\n\nhttps://jasaambulancejabodetabek.com/sewa-ambulance-dermamedika/';
+            const encodedMessage = encodeURIComponent(message);
+            const whatsappUrl = `https://wa.me/${phoneNumber}?text=${encodedMessage}`;
+            
+            // Try multiple methods to ensure it works
+            try {
+                window.open(whatsappUrl, '_blank', 'noopener,noreferrer');
+            } catch (error) {
+                // Fallback: direct navigation
+                window.location.href = whatsappUrl;
+            }
+        }
+
+        function contactWhatsApp(serviceName) {
+            const phoneNumber = '6281289584853';
+            const message = `Halo, saya tertarik dengan layanan ${serviceName}. Mohon info lebih lanjut mengenai:\n\n- Harga dan paket layanan\n- Ketersediaan\n- Prosedur pemesanan\n\nTerima kasih.\n\nhttps://jasaambulancejabodetabek.com/sewa-ambulance-dermamedika/`;
+            const encodedMessage = encodeURIComponent(message);
+            const whatsappUrl = `https://wa.me/${phoneNumber}?text=${encodedMessage}`;
+            
+            // Try multiple methods to ensure it works
+            try {
+                window.open(whatsappUrl, '_blank', 'noopener,noreferrer');
+            } catch (error) {
+                // Fallback: direct navigation
+                window.location.href = whatsappUrl;
+            }
+        }
+
+        function closeModal() {
+            const modal = document.querySelector('.fixed.inset-0');
+            if (modal) {
+                modal.remove();
+            }
+        }
+
+        function submitForm(event) {
+            event.preventDefault();
+            
+            const formData = new FormData(event.target);
+            const data = {
+                nama: formData.get('nama'),
+                telepon: formData.get('telepon'),
+                layanan: formData.get('layanan'),
+                pesan: formData.get('pesan')
+            };
+
+            // Create WhatsApp message from form data
+            const phoneNumber = '6281289584853';
+            const message = `*PESAN DARI WEBSITE MEDICARE AMBULANS*
+
+*Nama:* ${data.nama}
+*Telepon:* ${data.telepon}
+*Jenis Layanan:* ${data.layanan}
+
+*Pesan:*
+${data.pesan}
+
+---
+Dikirim dari: https://jasaambulancejabodetabek.com/sewa-ambulance-dermamedika/`;
+
+            const encodedMessage = encodeURIComponent(message);
+            const whatsappUrl = `https://wa.me/${phoneNumber}?text=${encodedMessage}`;
+            
+            // Open WhatsApp with the form data
+            try {
+                window.open(whatsappUrl, '_blank', 'noopener,noreferrer');
+                // Reset form after sending
+                event.target.reset();
+            } catch (error) {
+                // Fallback: direct navigation
+                window.location.href = whatsappUrl;
+            }
+        }
+
+        // Smooth scrolling for navigation links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+
+        // Add scroll animation
+        window.addEventListener('scroll', () => {
+            const elements = document.querySelectorAll('.slide-in');
+            elements.forEach(element => {
+                const elementTop = element.getBoundingClientRect().top;
+                const elementVisible = 150;
+                
+                if (elementTop < window.innerHeight - elementVisible) {
+                    element.classList.add('slide-in');
+                }
+            });
+        });
+    </script>
+<script>(function(){function c(){var b=a.contentDocument||a.contentWindow.document;if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'99251cb84110a8e5',t:'MTc2MTA5NTM5Ny4wMDAwMDA='};var a=document.createElement('script');a.nonce='';a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+</html>
